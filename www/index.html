@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빗소리 포차</title>
+<meta name="description" content="비 오는 날에도 앉을 수 있는 골목 실내 포장마차, 빗소리 포차입니다.">
+<meta name="theme-color" content="#0b242a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dokdo&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top">
+<header><div class="w"><a class="logo" href="#top">빗소리 포차</a><nav aria-label="주요 메뉴"><a href="#menu">차림표</a><a href="#know">안내</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 주문서의 안주 이름과 값은 엑셀 파일을 따라갑니다. 인원은 app.js 의 PEOPLE 에서 고칩니다. -->
+<div class="stage">
+  <div class="view"><img src="alley.jpg" alt="비 오는 밤 골목의 실내 포차. 주황 천막 아래 둥근 양철 상에 안주가 차려져 있다"><canvas id="cv" role="img" aria-label="비 오는 밤 골목의 3D 실내 포차. 고른 인원과 안주대로 가운데 상이 차려집니다. 끌어서 돌려볼 수 있습니다"></canvas></div>
+  <div class="t"><h1><span>비가 오면</span> <span>솥을 엽니다</span></h1><div id="see" hidden><button type="button" id="near">상 가까이 보기</button><button type="button" id="rain">비 그치기</button></div></div>
+  <div class="slip" id="slip" hidden>
+    <p class="st"><b>주문서</b><span>고르면 상이 차려집니다</span></p>
+    <div id="who" role="group" aria-label="몇 분이세요?"></div>
+    <div id="dish" role="group" aria-label="안주 고르기"></div>
+    <p class="sum"><span>합계</span><b id="total"></b></p>
+    <button class="b" id="book" type="button">이 상으로 예약하기</button>
+  </div>
+</div>
+</main></div>
+
+<section class="info"><dl class="w"><div><dt>여는 시간</dt><dd>저녁 6시부터 새벽 1시</dd></div><div><dt>마지막 주문</dt><dd>밤 12시 20분</dd></div><div><dt>쉬는 날</dt><dd>매주 일요일</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div><div><dt>주소</dt><dd>예시시 우산골목 7</dd></div></dl></section>
+
+<!-- 차림표: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="menu" id="menu"><div class="w"><h2>벽에 붙인 차림표</h2><div id="big">
+  <article data-photo="1"><img src="menu-1.jpg" alt="국물 떡볶이" width="900" height="675" loading="lazy"><div><h3>국물 떡볶이</h3><span class="p">13,000</span></div><p>국물이 넉넉합니다. 남은 국물에 라면 사리를 넣어 드립니다.</p></article>
+  <article data-photo="2"><img src="menu-2.jpg" alt="얼큰 조개탕" width="900" height="675" loading="lazy"><div><h3>얼큰 조개탕</h3><span class="p">24,000</span></div><p>조개와 두부, 버섯을 넣고 상에서 끓입니다. 둘이 드시기 좋습니다.</p></article>
+  <article data-photo="3"><img src="menu-3.jpg" alt="닭꼬치 모둠" width="900" height="675" loading="lazy"><div><h3>닭꼬치 모둠</h3><span class="p">16,000</span></div><p>매콤한 꼬치와 소금 꼬치가 함께 나옵니다.</p></article>
+  <article data-photo="4"><img src="menu-4.jpg" alt="달걀말이" width="900" height="675" loading="lazy"><div><h3>달걀말이</h3><span class="p">12,000</span></div><p>달걀 여섯 개를 풀어 두툼하게 맙니다.</p></article>
+  <article data-photo="5"><img src="menu-5.jpg" alt="김가루 수제비" width="900" height="675" loading="lazy"><div><h3>김가루 수제비</h3><span class="p">9,000</span></div><p>반죽을 손으로 뜯어 넣습니다. 혼자 드셔도 됩니다.</p></article>
+</div><ul id="rest"><li><b>어묵탕</b><span>14,000</span></li><li><b>김치전</b><span>12,000</span></li><li><b>잔치국수</b><span>7,000</span></li><li><b>주먹밥</b><span>5,000</span></li><li><b>캔 음료</b><span>2,000</span></li></ul></div></section>
+
+<section class="know" id="know"><div class="w"><h2>오시기 전에</h2><dl>
+  <div><dt>혼자 가도 되나요?</dt><dd>됩니다. 솥 앞에 혼자 앉는 자리가 네 개 있고, 수제비와 잔치국수는 한 그릇도 냅니다.</dd></div>
+  <div><dt>비를 맞나요?</dt><dd>안 맞습니다. 자리는 모두 지붕 아래 있고 문은 비닐 막입니다. 바람 부는 날은 안쪽 자리가 따뜻합니다.</dd></div>
+  <div><dt>몇 명까지 앉나요?</dt><dd>둥근 상 하나에 여섯 분까지 앉습니다. 상을 붙이면 열두 분까지 되니 하루 전에 예약해 주세요.</dd></div>
+  <div><dt>차를 가져가도 되나요?</dt><dd>주차장이 없습니다. 골목이 좁아 가게 앞에는 댈 수 없습니다. 술을 드실 거면 차는 두고 오세요.</dd></div>
+  <div><dt>아이와 가도 되나요?</dt><dd>보호자와 함께면 됩니다. 떡볶이와 조개탕은 매우니 달걀말이와 주먹밥을 권합니다.</dd></div>
+  <div><dt>화장실은 어디인가요?</dt><dd>가게 안쪽에 남녀 따로 있습니다. 문 앞에 턱이 하나 있습니다.</dd></div>
+</dl></div></section>
+
+<!-- 술을 파는 가게는 청소년에게 술을 팔 수 없습니다. 이 안내는 지우지 마세요. -->
+<section class="age"><div class="w"><b aria-hidden="true">19</b><div><h2>19세 미만 청소년에게는 술을 팔지 않습니다</h2><p>술을 시키시면 어려 보이지 않아도 신분증을 확인합니다. 일행 가운데 청소년이 있으면 그 상에는 술을 내지 않습니다.</p></div></div></section>
+
+<!-- 원산지: 아래는 예시입니다. 실제로 쓰는 재료에 맞게 고치고, 가게 안에도 따로 붙여야 합니다. -->
+<section class="from"><div class="w two"><h2>원산지</h2><ul><li><b>쌀</b>국내산</li><li><b>배추김치</b>배추 국내산, 고춧가루 국내산</li><li><b>닭고기</b>국내산</li><li><b>두부</b>콩 외국산</li></ul></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>12월 31일은 밤 10시에 닫습니다<span>12월 21일</span></summary><p>마지막 주문은 9시 20분까지 받습니다. 1월 1일은 쉬고 2일 저녁에 다시 엽니다.</p></details>
+  <details><summary>조개탕에 넣는 조개가 바뀌었습니다<span>12월 10일</span></summary><p>겨울에는 바지락 대신 동죽을 넣습니다. 국물이 조금 더 시원합니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>예약 문의</h2><p class="lead">자리가 있는지 보고 전화드립니다. 통화가 되어야 예약이 끝납니다. 오늘 오실 거면 문의 대신 전화를 주세요.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇을 문의하세요?<select name="kind" id="kind"><option>자리 예약</option><option>단체 예약</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" placeholder="날짜, 시간, 인원을 적어 주세요" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">예약 문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w">빗소리 포차. 홈페이지 예시를 위한 가상의 가게이고, 값과 원산지도 예시입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
